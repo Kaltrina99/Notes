@@ -13,10 +13,19 @@
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
   }
+
+  button:focus-visible {
+    outline: 2px solid #8a8df0;
+    outline-offset: 2px;
+  }
   
   
   body {
     margin: 0;
+  }
+
+  #root {
+    min-height: 100vh;
   }
   
   h1 {
@@ -33,11 +42,13 @@
   
   .editor {
     width: 80%;
+    min-width: 0;
     height: 100vh;
   }
   
   .split{
     display: flex;
+    min-height: 100vh;
   }
   
   /* .note-summary:not(:last-of-type) {
@@ -116,6 +127,7 @@
     background-color: #202123;
     padding: 1em;
     position: relative;
+    box-sizing: border-box;
   }
   
   .sidebar__header {
@@ -153,6 +165,21 @@
     /* color:red; */
     margin-bottom: .7em;
     border-radius: 6px;
+  }
+
+  .title-select {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    padding: 0.45em 0.35em;
+  }
+
+  .title-select:hover {
+    background: rgba(255, 255, 255, 0.06);
   }
   .title img{
     margin-left: 10px;
@@ -192,9 +219,17 @@
   
   
   .show-more{
-    color: #000;
-    background-color: lightgrey;
-    margin-left: 80px ;
+    width: 100%;
+    margin-top: 0.5em;
+    color: #eee;
+    background: #343541;
+    border: 1px solid #53545b;
+    border-radius: 4px;
+    padding: 0.5em;
+  }
+
+  .show-more:hover {
+    background: #41424f;
   }
   
   aside::-webkit-scrollbar {
@@ -213,13 +248,18 @@
   }
   
   .delete-btn {
-    display: none;
-    background: none;
+    flex: 0 0 auto;
+    opacity: 0;
+    background: transparent;
     border: none;
+    color: #eee;
+    padding: 0.5em;
+    transition: opacity 0.15s ease;
   }
   
-  .title:hover > .delete-btn {
-    display: block;
+  .title:hover > .delete-btn,
+  .title:focus-within > .delete-btn {
+    opacity: 1;
   }
   
   .trash-icon {

@@ -1,48 +1,48 @@
 import { useState } from "react";
-import { useMemo } from "react";
 
-export default function({newNote, notes, currentNote, setCurNoteId, deleteNote}){
-    const [numberOfItemShown, setNumberOfItemShown] = useState(7);
+export default function Sidebar({newNote, notes, currentNote, setCurNoteId, deleteNote}) {
+    const [numberOfItemsShown, setNumberOfItemsShown] = useState(7);
+    const visibleNotes = notes.slice(0, numberOfItemsShown);
 
-const showMore=()=>{
-    if(numberOfItemShown <= notes.length){
-        setNumberOfItemShown( numberOfItemShown + 5)
-    }else{
-        setNumberOfItemShown(notes.length)
-    }
-}
+    const showMore = () => {
+        setNumberOfItemsShown(count => Math.min(count + 5, notes.length));
+    };
 
-
-    const noteElements = useMemo(()=>(
-
-        notes.slice(0, numberOfItemShown).map((note,index)=>(
-            <div key={note.id}>
-               <div className={`title ${note.id === currentNote.id ? "selected-note" : ""}`}
-    
-                onClick={()=> setCurNoteId(note.id)}>
-                 
-               <h4 className="text-snippet">{note.body.split("\n")[0]} </h4>
-               
-               <button  className="delete-btn" onClick={(event) => deleteNote(event, note.id)} >
-                        <i className="gg-trash trash-icon"></i>
-                    </button>
-               </div>
-            </div>
-        ))
-
-    )) 
-
-    return(
-       
-        <aside className="sidebar pane">
-            <div>
+    return (
+        <aside className="sidebar pane" aria-label="Notes">
             <div className="sidebar__header">
-                <button className="sidebar__new-note" onClick={newNote}>+   New Note</button>
+                <button className="sidebar__new-note" onClick={newNote}>+ New Note</button>
             </div>
-            {noteElements.length ? noteElements : "loading..."}
-           <button className="show-more" onClick={showMore}>show more</button> 
-           </div>
-           
+            <div className="note-list">
+                {visibleNotes.map(note => {
+                    const title = note.body.split("\n")[0].trim() || "Untitled note";
+                    const isSelected = note.id === currentNote?.id;
+
+                    return (
+                        <div className={`title ${isSelected ? "selected-note" : ""}`} key={note.id}>
+                            <button
+                                type="button"
+                                className="title-select"
+                                aria-pressed={isSelected}
+                                onClick={() => setCurNoteId(note.id)}
+                            >
+                                <span className="text-snippet">{title}</span>
+                            </button>
+                            <button
+                                type="button"
+                                className="delete-btn"
+                                aria-label={`Delete ${title}`}
+                                onClick={() => deleteNote(note.id)}
+                            >
+                                <i className="gg-trash trash-icon" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    );
+                })}
+            </div>
+            {visibleNotes.length < notes.length && (
+                <button className="show-more" onClick={showMore}>Show more</button>
+            )}
         </aside>
     );
 }
